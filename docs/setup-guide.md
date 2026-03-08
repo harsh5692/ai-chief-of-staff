@@ -1,258 +1,291 @@
-# Setup Guide
-
-Get your AI Chief of Staff running in 15 minutes.
-
----
-
-## Prerequisites
-
-### 1. Claude Code CLI
-
-Install Claude Code from Anthropic:
-
-```bash
-# Install via npm
-npm install -g @anthropic-ai/claude-code
-
-# Authenticate
-claude auth
-```
-
-See [Claude Code documentation](https://docs.anthropic.com/en/docs/claude-code) for detailed installation instructions.
-
-### 2. MCP Servers
-
-You need at least Gmail and Google Calendar MCP servers for the core experience. See [mcp-servers.md](mcp-servers.md) for detailed installation instructions for each server.
+# Your AI Chief of Staff
+### A Setup Guide for Leaders — Powered by Claude
 
 ---
 
-## Installation
-
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/claude-chief-of-staff.git
-cd claude-chief-of-staff
-```
-
-### Step 2: Run the Installer
-
-```bash
-chmod +x install.sh
-./install.sh
-```
-
-The installer will:
-- Ask for your name, role, company, and preferences
-- Create the `~/.claude/` directory structure
-- Copy and customize all template files
-- Replace placeholders in CLAUDE.md with your information
-
-### Step 3: Connect MCP Servers
-
-At minimum, connect Gmail and Google Calendar. See [mcp-servers.md](mcp-servers.md) for instructions.
-
-After connecting MCP servers, verify they work:
-
-```bash
-claude
-# In the Claude Code session:
-> Search my email for messages from today
-> What's on my calendar today?
-```
-
-If both work, your core setup is complete.
-
-### Step 4: Customize CLAUDE.md
-
-The installer fills in basic placeholders, but the real power comes from deep customization. Open `~/.claude/CLAUDE.md` and work through each section:
-
-**High-impact customizations (do these now):**
-
-1. **Writing Style (Part 4)** — Paste 2-3 example emails you've sent. This is the single biggest improvement to draft quality.
-
-2. **Leadership Team (Part 3)** — List the people Claude needs to know about. Include their communication style if you know it.
-
-3. **Hard Constraints (Part 2)** — Define your non-negotiable time boundaries. ("Home by 6pm", "No meetings before 9am", etc.)
-
-4. **Confidentiality Rules (Part 1)** — Define what topics require extra caution in your context.
-
-**Medium-impact customizations (do this week):**
-
-5. **Triage Tier definitions** — Who is Tier 1 for you? What makes something urgent?
-
-6. **Operating mode preferences** — Do you want Claude to default to "push hard" or "supportive"?
-
-7. **Personal themes** — What's guiding your year?
-
-See [customization.md](customization.md) for a comprehensive guide to each section.
-
-### Step 5: Set Your Goals
-
-Open `~/.claude/goals.yaml` and replace the example objectives with your real ones.
-
-Tips:
-- Keep it to 3-5 objectives (fewer is better)
-- Each objective should be specific and time-bound
-- Include measurable key results
-- Set initial progress to 0.0
-
-### Step 6: Try Your First Commands
-
-```bash
-claude
-```
-
-Then try these commands:
-
-```
-/gm                    # Morning briefing
-/triage                # Inbox triage
-/my-tasks list         # See your tasks
-/my-tasks add "Review quarterly metrics" --due 2026-02-15
-/enrich stale          # Check relationship health
-```
+> **What you're building**
+> A personal AI assistant that knows who you are, how you work, and what you're optimizing for — connected to your email, calendar, meetings, and team tools.
+>
+> Not a chatbot in a browser tab. A working partner that lives on your machine, reads your context, and acts on your behalf.
+>
+> **Time required:** 45 minutes, once.
+> **Technical experience needed:** None. Every step is written for someone who has never used a terminal.
 
 ---
 
-## Directory Structure
+## Before You Start
 
-After installation, your `~/.claude/` directory looks like this:
-
-```
-~/.claude/
-├── CLAUDE.md                # Your AI operating system config
-├── goals.yaml               # Quarterly objectives
-├── my-tasks.yaml            # Active tasks
-├── schedules.yaml           # Automation schedules
-├── contacts/                # Contact files (one per person)
-│   └── example-contact.md   # Template contact
-├── commands/                # Skill definitions
-│   ├── gm.md                # Morning briefing
-│   ├── triage.md            # Inbox triage
-│   ├── my-tasks.md          # Task management
-│   └── enrich.md            # Contact enrichment
-├── objectives/              # Detailed objective files (optional)
-└── task-outputs/            # Work product from task execution
-```
+| You'll need | Details |
+|-------------|---------|
+| Claude Team or Max plan | Active account at [claude.ai](https://claude.ai) |
+| Your laptop | Windows 11 or macOS 14+ |
+| Admin access | Ability to install software |
+| Google account | For Gmail and Calendar |
+| Slack, Granola | Optional — connect what you use |
 
 ---
 
-## How It Works
+## How This Works
 
-### CLAUDE.md
+Three pieces, done once:
 
-This is the core of the system. It's a markdown file that Claude reads at the start of every session. It tells Claude:
+**1 · Claude Desktop** — the app where you connect your tools. Gmail, Calendar, Slack, Granola — each is one click to authorize. No code, no config files.
 
-- Who you are and what you care about
-- How you write so drafts sound like you
-- What your goals are so Claude knows what matters
-- Your time constraints so Claude protects your calendar
-- Your relationships so Claude can help maintain them
+**2 · Claude Code** — the terminal interface where your assistant runs. Log in with the same account and all your connected tools are automatically available here too.
 
-The better your CLAUDE.md, the better Claude performs. Treat it like onboarding a new chief of staff — the more context you provide upfront, the less you have to correct later.
-
-### Commands (Skills)
-
-Commands are markdown files in `~/.claude/commands/` that define multi-step workflows. When you type `/gm`, Claude reads `commands/gm.md` and follows the instructions.
-
-You can:
-- Modify existing commands to fit your workflow
-- Create new commands for your specific needs
-- Share commands with your team
-
-### Contact Files
-
-Each contact gets a markdown file in `~/.claude/contacts/`. These files accumulate context over time — interaction history, personal notes, communication preferences, talking points.
-
-The more you use the system, the richer these files become. After a few months, Claude will know your network better than any CRM.
-
-### Goals
-
-Goals in `goals.yaml` aren't passive — Claude actively references them when:
-- Triaging your inbox (does this email advance a goal?)
-- Proposing meetings (does this meeting advance a goal?)
-- Prioritizing tasks (which task moves the needle most?)
-- Challenging your time allocation (are you spending time on what matters?)
+**3 · The Starter Kit** — a small set of files you download from GitHub. It contains the `/onboard` wizard, which sets up your personal assistant through a 5-minute conversation. You answer questions, it writes everything for you.
 
 ---
 
-## Automation (Optional)
+## Step 0 — Install Developer Tools
 
-For users who want Claude to run automatically on a schedule:
+These two tools power the connections between Claude and your apps. Install them once — you won't need to interact with them again.
 
-### macOS (cron)
+### Node.js
 
-```bash
-# Edit crontab
-crontab -e
+Node.js runs the integration layer between Claude and tools like Gmail, Slack, and Notion.
 
-# Add morning briefing at 7am
-0 7 * * * cd ~ && claude --command "/gm" >> ~/.claude/logs/gm.log 2>&1
+**On Windows:**
+1. Go to [nodejs.org](https://nodejs.org)
+2. Click the **LTS** button (left side — this is the stable version)
+3. Run the downloaded installer, click through all defaults
+4. When done, open a new Command Prompt, type `node -v` and press Enter
+5. You should see a version number like `v22.x.x` — that means it worked
 
-# Add midday triage at noon
-0 12 * * * cd ~ && claude --command "/triage digest" >> ~/.claude/logs/triage.log 2>&1
-```
-
-### Manual (Recommended for Getting Started)
-
-Most users start by manually running commands and add automation later.
-The commands work just as well when typed manually:
-
-```
-/gm              # Run when you start your day
-/triage          # Run when you want to clear your inbox
-/my-tasks list   # Run when you're planning your day
-```
-
----
-
-## Troubleshooting
-
-### "MCP server not connected"
-
-Make sure the MCP server is installed and configured. See [mcp-servers.md](mcp-servers.md).
-
-### "Permission denied" on install.sh
-
-```bash
-chmod +x install.sh
-```
-
-### Drafts don't sound like me
-
-This is the most common issue. Fix it by:
-1. Adding more writing style examples to CLAUDE.md (Part 4)
-2. Pasting 5-10 real emails you've sent
-3. Being specific about tone, sentence length, greetings, sign-offs
-
-### Claude doesn't know my team
-
-Add your leadership team to CLAUDE.md (Part 3). Include:
-- Names and roles
-- Communication style notes
-- Any relevant context
-
-### Tasks aren't being tracked
-
-Make sure `~/.claude/my-tasks.yaml` exists and is writable. The installer should have created it.
+**On macOS:**
+1. Open Terminal (⌘ Space → type "Terminal")
+2. Install Homebrew first if you don't have it — paste this and press Enter:
+   ```
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   ```
+3. Then install Node.js:
+   ```
+   brew install node
+   ```
+4. Type `node -v` to confirm — you should see a version number
 
 ---
 
-## Getting Help
+### Python
 
-- **Customization guide:** [customization.md](customization.md)
-- **MCP server setup:** [mcp-servers.md](mcp-servers.md)
-- **Claude Code docs:** [docs.anthropic.com](https://docs.anthropic.com/en/docs/claude-code)
+Python is used by some integrations (like Granola and future MCP servers) to process data locally.
+
+**On Windows:**
+1. Go to [python.org/downloads](https://python.org/downloads)
+2. Click **Download Python 3.x.x** (the yellow button)
+3. Run the installer — **important:** tick the box that says **"Add Python to PATH"** before clicking Install
+4. Open a new Command Prompt, type `python --version` and press Enter
+5. You should see `Python 3.x.x`
+
+**On macOS:**
+1. In Terminal, run:
+   ```
+   brew install python
+   ```
+2. Type `python3 --version` to confirm
+
+> **macOS shortcut:** If you already installed Homebrew for Node.js, run `brew install node python` to get both at once.
 
 ---
 
-## What's Next
+## Part 1 — Set Up Claude Desktop and Connect Your Tools
 
-Once you're comfortable with the basics:
+### Install Claude Desktop
 
-1. **Create contact files** for your 10-20 most important relationships
-2. **Write detailed objective files** in `~/.claude/objectives/` for each goal
-3. **Build custom commands** for workflows specific to your role
-4. **Set up automation** to run triage and briefings on schedule
-5. **Iterate on CLAUDE.md** — every correction is a chance to improve the system
+1. Go to [claude.ai/download](https://claude.ai/download)
+2. Download the version for your OS — **Windows** or **macOS**
+3. Run the installer, click through the defaults
+4. Open Claude Desktop and sign in with your Claude account
+
+### Connect Your Tools
+
+In Claude Desktop, click the **gear icon (⚙)** in the top-right → **Settings** → **Connectors**.
+
+For each tool you use, click **Connect** and follow the authorization prompts. It's the same "Allow access" flow as connecting any app to your Google account.
+
+---
+
+**Gmail**
+Click **Connect** → sign in with Google → click **Allow**.
+*Claude can now read, search, and draft emails on your behalf.*
+
+---
+
+**Google Calendar**
+Click **Connect** → authorize with the same Google account.
+*Claude can now check your schedule, find free time, and create events.*
+
+---
+
+**Slack**
+Click **Connect** → sign in to your workspace → click **Allow**.
+*Claude can now read channels and draft replies.*
+
+> If your company manages Slack centrally, your IT admin may need to approve the Claude Slack app for your workspace before this step works.
+
+---
+
+**Granola** *(meeting notes)*
+Granola must be installed and running on your machine first. Download it at [granola.ai](https://granola.ai) if you haven't already. Once it's running, return here and click **Connect Granola**.
+*Claude can now pull up transcripts and notes by meeting name or date.*
+
+---
+
+> **✓ Quick check**
+> In Claude Desktop, type: *"What's on my calendar tomorrow?"*
+> If it returns your actual schedule, your integrations are live.
+
+---
+
+## Part 2 — Install Claude Code
+
+Claude Code is where your assistant runs in its most capable form — it can use all the tools you just connected, read files on your machine, run multi-step tasks, and maintain context across a full working session.
+
+### On Windows
+
+1. Press **Windows key**, type `cmd`, right-click **Command Prompt** → **Run as administrator**
+2. Paste this and press **Enter**:
+   ```
+   curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
+   ```
+3. If prompted to install **Git**, accept and click through the defaults
+4. **Close** this window. Open a **fresh** Command Prompt
+5. Type `claude` and press **Enter**
+
+### On macOS
+
+1. Press **⌘ Space**, type `Terminal`, open it
+2. Paste this and press **Enter**:
+   ```
+   curl -fsSL https://claude.ai/install.sh | sh
+   ```
+3. Close Terminal when done, reopen it, then type `claude` and press **Enter**
+
+### Log In
+
+- A browser window opens automatically
+- Sign in with **the same account** you used for Claude Desktop
+- Click **Authorize** — return to the terminal
+- You'll see a welcome prompt
+
+**✓ Type `/mcp` and press Enter.** You should see Gmail, Google Calendar, Slack, and Granola listed. If they're there, you're ready for the next step.
+
+---
+
+## Part 3 — Download the Starter Kit and Run the Setup Wizard
+
+The Starter Kit is a small collection of files that powers your assistant's capabilities. You download it once — all future updates flow through it automatically.
+
+### Download the Starter Kit
+
+**Option A — Git clone** (recommended):
+
+In your terminal, paste this and press **Enter**:
+```
+git clone https://github.com/harsh5692/ai-chief-of-staff ~/ai-chief-of-staff
+```
+
+**Option B — Download as a ZIP:**
+
+1. Go to the repo URL above in your browser
+2. Click **Code** → **Download ZIP**
+3. Extract the ZIP to your Desktop or Documents folder
+
+### Navigate to the Folder
+
+**Windows:**
+```
+cd %USERPROFILE%\ai-chief-of-staff
+```
+
+**macOS:**
+```
+cd ~/ai-chief-of-staff
+```
+
+### Run the Setup Wizard
+
+Type `claude` and press **Enter**, then type:
+
+```
+/onboard
+```
+
+The wizard walks through everything in plain conversation — no forms, no file editing. About 5 minutes.
+
+---
+
+**What the wizard covers:**
+
+| Topic | What you'll answer |
+|-------|-------------------|
+| Identity | Your name, role, company, emails |
+| Schedule | When you're offline, earliest meeting, non-negotiables |
+| Voice | How you write — paste a line or two from real emails |
+| Priorities | Your top 3 goals this quarter |
+| Key people | Up to 3 leaders and a board contact (optional) |
+
+The wizard shows you a summary before writing anything. Edit any section, then say *"looks good"* — it writes your configuration files automatically.
+
+---
+
+> **Tip on voice:** When the wizard asks how you write, go to your Sent Mail and paste one casual reply and one more formal email. That single step makes the biggest difference in how accurately Claude matches your style from day one.
+
+---
+
+## Part 4 — Your First Session
+
+Open a terminal, navigate to your `ai-chief-of-staff` folder, and type `claude`. Then try these:
+
+**Triage your inbox**
+> *"Read my last 20 unread emails. Triage them — what needs a reply today, what's FYI, what can be ignored."*
+
+**Draft a reply**
+> *"Draft a reply to [person]'s email. Keep it under 5 lines. Close with just my first name."*
+
+**Check your day**
+> *"What's on my calendar today? Any back-to-backs or conflicts I should know about?"*
+
+**Schedule something**
+> *"Find a 30-minute slot this week to meet with [name]. Check my calendar and propose two specific times."*
+
+**Meeting prep**
+> *"I have a call with [name] in an hour. Pull any recent emails between us and give me three talking points."*
+
+**End-of-week review**
+> *"Look at my calendar this week. What meetings don't align with my stated priorities? What should I decline or delegate?"*
+
+---
+
+> **To update your setup later** — tell your assistant directly: *"Update my hard stop time to 5:30 PM"* or *"Add Priya as a key contact — she's our CFO and prefers concise communication."* No file editing needed. Or run `/onboard` again to update a full section.
+
+---
+
+## Quick Reference
+
+| What you want to do | How |
+|--------------------|-----|
+| Start your assistant | Terminal → `cd ~/ai-chief-of-staff` → `claude` |
+| Check connected tools | Inside Claude Code → `/mcp` |
+| Add or remove integrations | Claude Desktop → Settings → Connectors |
+| Re-run setup wizard | Inside Claude Code → `/onboard` |
+| Get help | Inside Claude Code → `/help` |
+
+---
+
+## What's Coming Next
+
+New integrations follow the same pattern: connect in Claude Desktop, available immediately in Claude Code. No reinstallation.
+
+| Integration | What it will unlock |
+|-------------|-------------------|
+| **Notion** | Read and update your notes, wikis, and docs |
+| **WhatsApp** | Triage and draft WhatsApp messages |
+| **Attio / CRM** | Relationship tracking and follow-up management |
+| **S&P CapIQ** | Company research and market data on demand |
+
+This guide is updated as each integration is validated and ready.
+
+---
+
+*Built on [Claude](https://claude.ai) by Anthropic · Guide v1.2 · March 2026*

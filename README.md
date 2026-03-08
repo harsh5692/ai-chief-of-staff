@@ -1,12 +1,16 @@
 # My AI Chief of Staff
 
-I'm [Mike Murchison](https://linkedin.com/in/mikemurchison), CEO of [Ada](https://ada.cx) — the agentic customer experience platform. Over the past few months, I've been building something on Claude Code that has fundamentally changed how I work: an AI chief of staff that connects to every tool I use, knows my priorities and relationships, and operates 24/7 in the background.
+I'm [Harsh Agrawal](https://www.linkedin.com/in/harsh5692/), CTO at Elevation Capital — previously Director of Engineering at Dream11. Over the past few months, I've been building something on Claude Code that has fundamentally changed how I work: an AI chief of staff that connects to every tool I use, knows my priorities and relationships, and operates as a genuine working partner throughout the day.
 
-A lot of people have been asking about the setup — at the Claude Code meetup, in conversations with other CEOs, and across our team at Ada where we've been building AI-native operations into how we run the company. So I'm open-sourcing it for you to try, adapt, and improve.
+If you've been curious about how this works — here it is. This repo gives you the same foundation. Your context, your goals, your voice. Set up in under an hour.
 
-This repo gives you the same foundation. Your context, your goals, your voice.
+---
 
-Watch the walkthrough and demo [here](https://x.com/mimurchison/status/2022368529417224480)
+## 📖 [Setup Guide → Get running in 45 minutes](docs/setup-guide.md)
+
+> **New here? Start with the setup guide.**
+> Step-by-step for Windows and macOS — no technical experience needed.
+> Covers tool installation, connecting Gmail / Calendar / Slack / Granola, and the `/onboard` wizard that personalizes your assistant in 5 minutes.
 
 ---
 
@@ -15,44 +19,41 @@ Watch the walkthrough and demo [here](https://x.com/mimurchison/status/202236852
 Four pillars. One system.
 
 ### 1. Communicate
-Triage your inbox across email, Slack, and messaging. Get draft responses written in your voice, prioritized by who matters most. I went from 90 minutes of morning inbox processing to about 5.
+Triage your inbox across email, Slack, and messaging. Get draft responses written in your voice, prioritized by who matters most. From 90 minutes of morning inbox processing to about 5.
 
 ### 2. Learn
-Morning briefings, meeting prep, market signals — all automated. Before every meeting, Claude pulls context from every source: past emails, meeting notes, CRM data, calendar history. You walk in prepared without doing the prep.
+Morning briefings, meeting prep, market signals — all on demand. Before every meeting, Claude pulls context from every source: past emails, meeting notes, calendar history. You walk in prepared without doing the prep.
 
 ### 3. Deepen Relationships
-A personal CRM that builds itself. 160+ contacts tracked, auto-enriched every 15 minutes across all channels. Staleness alerts when important relationships go quiet. Suggested outreach with context. I never forget to follow up.
+A personal CRM that builds itself. Contacts tracked and auto-enriched across all channels. Staleness alerts when important relationships go quiet. Suggested outreach with context. You never forget to follow up.
 
 ### 4. Achieve Goals
-Define your quarterly objectives. Every triage decision, scheduling recommendation, and task prioritization is filtered through what you said matters most. Claude tells me when my calendar doesn't match my goals.
+Define your quarterly objectives. Every triage decision, scheduling recommendation, and task prioritization is filtered through what you said matters most. Claude tells you when your calendar doesn't match your goals.
 
 ---
 
 ## Quick Start
 
-### Prerequisites
-
-- [Claude Code CLI](https://docs.anthropic.com/en/docs/claude-code) installed and authenticated
-- Gmail MCP server (for email)
-- Google Calendar MCP server (for scheduling)
-
-### 3 Steps
-
 ```bash
 # 1. Clone
-git clone https://github.com/mimurchison/claude-chief-of-staff.git
-cd claude-chief-of-staff
+git clone https://github.com/harsh5692/ai-chief-of-staff
+cd ai-chief-of-staff
 
 # 2. Install
 chmod +x install.sh
 ./install.sh
 
-# 3. Try it
+# 3. Personalize
 claude
+# Then type: /onboard
+
+# 4. Try it
 # Then type: /gm
 ```
 
-First morning briefing in under 15 minutes from clone.
+First morning briefing in under an hour from clone.
+
+See the full [Setup Guide](docs/setup-guide.md) for step-by-step instructions including Claude Desktop, tool connections, and Node.js / Python install.
 
 ---
 
@@ -74,7 +75,7 @@ Scan all connected channels and get a prioritized list with draft responses.
 Tasks with execution, not just tracking. Claude drafts the email, does the research, preps the document.
 
 ### Contact Enrichment (`/enrich`)
-Auto-scans email, Slack, WhatsApp, calendar, and meeting notes to build rich relationship profiles. Alerts you when contacts go stale. Suggests what to talk about.
+Auto-scans email, Slack, and calendar to build rich relationship profiles. Alerts you when contacts go stale. Suggests what to talk about.
 
 ### Goal-Aligned Everything
 Your `goals.yaml` is the source of truth. Claude references it constantly — triaging email, proposing meetings, scoring tasks. It pushes back when your time allocation drifts from your stated priorities.
@@ -84,8 +85,8 @@ Your `goals.yaml` is the source of truth. Claude references it constantly — tr
 ## What's Included
 
 ```
-claude-chief-of-staff/
-├── CLAUDE.md                    # Your AI operating system — customize this
+ai-chief-of-staff/
+├── CLAUDE.md                    # Your AI operating system — filled in by /onboard
 ├── install.sh                   # One-command setup
 ├── goals.yaml                   # Quarterly objectives template
 ├── my-tasks.yaml                # Task tracking
@@ -96,41 +97,43 @@ claude-chief-of-staff/
 │   ├── gm.md                    # Morning briefing
 │   ├── triage.md                # Inbox triage
 │   ├── my-tasks.md              # Task management
-│   └── enrich.md                # Contact enrichment
+│   ├── enrich.md                # Contact enrichment
+│   └── onboard.md               # Personalization wizard
 └── docs/
-    ├── setup-guide.md           # Detailed setup walkthrough
-    ├── mcp-servers.md           # MCP server installation
+    ├── setup-guide.md           # Full setup walkthrough ← start here
+    ├── mcp-servers.md           # MCP server reference
     └── customization.md         # Make it yours
 ```
 
 ---
 
-## MCP Servers
+## MCP Integrations
 
-More servers = more capability. Start with the essentials, add over time.
+Connect tools in Claude Desktop — they're automatically available in Claude Code. Start with the essentials, add over time.
 
-| Server | Required? | What It Enables |
-|--------|-----------|-----------------|
+| Integration | Required? | What It Enables |
+|-------------|-----------|-----------------|
 | Gmail | **Yes** | Email triage, drafting, sending |
 | Google Calendar | **Yes** | Scheduling, availability, meeting prep |
 | Slack | Recommended | Slack triage, channel monitoring |
+| Granola | Recommended | Meeting notes and transcript context |
+| Notion | Optional | Notes, wikis, docs |
 | WhatsApp | Optional | WhatsApp message triage |
-| iMessage | Optional | iMessage triage (macOS only) |
-| Granola | Optional | Meeting notes context |
-| PostHog | Optional | Product analytics |
+| Attio / CRM | Coming soon | Relationship tracking |
+| S&P CapIQ | Coming soon | Market data on demand |
 
-See [docs/mcp-servers.md](docs/mcp-servers.md) for installation instructions.
+See [docs/mcp-servers.md](docs/mcp-servers.md) for details.
 
 ---
 
 ## Customization
 
-The `CLAUDE.md` file is the core. It defines:
+The `CLAUDE.md` file is the core. The `/onboard` wizard fills it in for you — but you can always refine it:
 
 - **Who you are** and what you care about
 - **How you write** so every draft sounds like you
 - **Your goals** so Claude knows what matters
-- **Your constraints** (mine: home by 5:30 for dinner)
+- **Your constraints** (mine: home by 5 PM for dinner)
 - **Your relationships** and how to manage them
 
 The longer you use it, the better it gets. Context compounds.
@@ -155,21 +158,13 @@ A few beliefs this system is built on:
 
 ## Contributing
 
-This is early and evolving. If you build useful commands, improve the templates, or add MCP server guides — contributions are very welcome. I'd love to hear what you build with it.
+This is early and evolving. If you build useful commands, improve the templates, or add MCP server guides — contributions are very welcome.
 
 1. Fork the repo
 2. Create a feature branch
 3. Submit a pull request
 
-Or just open an issue with feedback.
-
----
-
-## Stay Connected
-
-- [@mimurchison](https://twitter.com/mimurchison) on Twitter/X
-- [Mike Murchison](https://linkedin.com/in/mikemurchison) on LinkedIn
-- [Ada](https://ada.cx) — the agentic customer experience platform
+Or open an issue with feedback or integration requests.
 
 ---
 

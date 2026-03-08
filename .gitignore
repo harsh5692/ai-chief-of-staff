@@ -1,23 +1,131 @@
-# OS files
-.DS_Store
-Thumbs.db
+# =============================================================================
+# AI Chief of Staff — .gitignore
+# Public repo: protect personal data, credentials, and local config
+# =============================================================================
 
-# Editor files
-*.swp
-*.swo
-*~
-.vscode/
-.idea/
 
-# Logs
-logs/
-*.log
+# -----------------------------------------------------------------------------
+# Personal Data — never commit these
+# -----------------------------------------------------------------------------
 
-# Cache
-cache/
-.cache/
+# Contact files (example stays tracked, personal ones don't)
+contacts/*.md
+!contacts/example-contact.md
 
-# Local overrides (for users who want to keep personal changes untracked)
+# Onboarding output (written to ~/.claude/ but guard the repo too)
+onboarding-profile.yaml
+
+# Personal memory files (written by Claude during sessions)
+memory/
+
+
+# -----------------------------------------------------------------------------
+# Secrets & Credentials — critical for a public repo
+# -----------------------------------------------------------------------------
+
+.env
+.env.*
+*.env
+*.secret
+*credentials*
+*token*.json
+*token*.yaml
+*service-account*.json
+*api-key*
+secrets/
+.secrets/
+
+
+# -----------------------------------------------------------------------------
+# Claude Local Settings
+# -----------------------------------------------------------------------------
+
+# Project-level Claude Code settings (local overrides, not for sharing)
+.claude/settings.local.json
+
+# Session memory written by Claude Code
+.claude/memory/
+
+
+# -----------------------------------------------------------------------------
+# Local Overrides (user customizations that shouldn't be shared)
+# -----------------------------------------------------------------------------
+
 local/
 *.local.md
 *.local.yaml
+*.local.json
+
+
+# -----------------------------------------------------------------------------
+# Node.js (for MCP server additions)
+# -----------------------------------------------------------------------------
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+.npm/
+
+
+# -----------------------------------------------------------------------------
+# Python (for Python-based MCP servers)
+# -----------------------------------------------------------------------------
+
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+
+# -----------------------------------------------------------------------------
+# OS Files
+# -----------------------------------------------------------------------------
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+
+# -----------------------------------------------------------------------------
+# Editors & IDEs
+# -----------------------------------------------------------------------------
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+
+# -----------------------------------------------------------------------------
+# Logs & Cache
+# -----------------------------------------------------------------------------
+
+logs/
+*.log
+cache/
+.cache/
+*.tmp
+*.temp
