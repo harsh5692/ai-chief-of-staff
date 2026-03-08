@@ -203,6 +203,25 @@ cd %USERPROFILE%\ai-chief-of-staff
 cd ~/ai-chief-of-staff
 ```
 
+### Install the Starter Kit
+
+Before running the wizard, run the install script from inside the folder:
+
+**Windows** (PowerShell):
+```
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+.\install.ps1
+```
+
+> The first line is a one-time permission grant that allows PowerShell scripts to run on your machine. You only need to do this once.
+
+**macOS:**
+```
+chmod +x install.sh && ./install.sh
+```
+
+This copies the files to where Claude Code expects them (`~/.claude/`). You only need to do this once.
+
 ### Run the Setup Wizard
 
 Type `claude` and press **Enter**, then type:

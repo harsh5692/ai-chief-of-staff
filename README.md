@@ -1,8 +1,8 @@
 # My AI Chief of Staff
 
-I'm [Harsh Agrawal](https://www.linkedin.com/in/harsh5692/), CTO at Elevation Capital — previously Director of Engineering at Dream11. Over the past few months, I've been building something on Claude Code that has fundamentally changed how I work: an AI chief of staff that connects to every tool I use, knows my priorities and relationships, and operates as a genuine working partner throughout the day.
+I'm [Harsh Agrawal](https://www.linkedin.com/in/harsh5692/), CTO at Elevation Capital. This is an open-source AI chief of staff built on Claude Code — connecting to your tools, tracking your priorities and relationships, and operating as a working partner throughout the day.
 
-If you've been curious about how this works — here it is. This repo gives you the same foundation. Your context, your goals, your voice. Set up in under an hour.
+This repo gives you the same foundation I use. Your context, your goals, your voice. Set up in under an hour.
 
 ---
 
